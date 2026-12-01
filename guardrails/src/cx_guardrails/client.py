@@ -262,6 +262,11 @@ class GuardrailRequestSender:
                     ],
                 )
             )
+            # Lets the service link its evaluation logs to this span.
+            if span.is_recording():
+                span_context = span.get_span_context()
+                request.trace_id = trace.format_trace_id(span_context.trace_id)
+                request.span_id = trace.format_span_id(span_context.span_id)
             try:
                 http_response = await self._send_request(request)
                 return self._handle_response(http_response, span, target)

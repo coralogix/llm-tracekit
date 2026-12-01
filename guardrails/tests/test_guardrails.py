@@ -16,6 +16,10 @@ import pytest
 from assertpy import assert_that
 from unittest.mock import AsyncMock, patch
 import httpx
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+from opentelemetry.trace import format_span_id, format_trace_id
 
 from cx_guardrails import (
     Guardrails,
@@ -632,6 +636,45 @@ class TestGuardrailsRequestFormat:
             assert_that(request_body["guardrails"][0]["model"]).is_equal_to(
                 "gpt-5-mini"
             )
+
+    @pytest.mark.asyncio
+    async def test_request_includes_guardrail_span_ids(self, guardrails_client):
+        span_exporter = InMemorySpanExporter()
+        tracer_provider = TracerProvider()
+        tracer_provider.add_span_processor(SimpleSpanProcessor(span_exporter))
+
+        with (
+            patch("cx_guardrails.client.tracer", tracer_provider.get_tracer("test")),
+            patch.object(httpx.AsyncClient, "post", new_callable=AsyncMock) as mock_post,
+        ):
+            mock_post.return_value = httpx.Response(200, json={"results": []})
+
+            async with guardrails_client.guarded_session():
+                await guardrails_client.guard_prompt(guardrails=[PII()], prompt="Hello")
+
+        span_context = span_exporter.get_finished_spans()[0].get_span_context()
+        request_body = mock_post.call_args.kwargs["json"]
+        assert_that(request_body["trace_id"]).is_equal_to(
+            format_trace_id(span_context.trace_id)
+        )
+        assert_that(request_body["span_id"]).is_equal_to(
+            format_span_id(span_context.span_id)
+        )
+
+    @pytest.mark.asyncio
+    async def test_request_omits_span_ids_without_recording_span(
+        self, guardrails_client
+    ):
+        with patch.object(
+            httpx.AsyncClient, "post", new_callable=AsyncMock
+        ) as mock_post:
+            mock_post.return_value = httpx.Response(200, json={"results": []})
+
+            async with guardrails_client.guarded_session():
+                await guardrails_client.guard_prompt(guardrails=[PII()], prompt="Hello")
+
+        request_body = mock_post.call_args.kwargs["json"]
+        assert_that(request_body).does_not_contain_key("trace_id", "span_id")
 
 
 class TestGuardrailsTestConnection:

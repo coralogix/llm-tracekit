@@ -17,6 +17,8 @@ class GuardrailRequest(BaseModel):
     guardrails: list[GuardrailConfigType]
     target: GuardrailsTarget
     timeout: int
+    trace_id: str | None = None
+    span_id: str | None = None
 
 
 class BaseGuardrailConfig(BaseModel):
