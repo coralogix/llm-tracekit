@@ -23,9 +23,22 @@ class BaseGuardrailConfig(BaseModel):
     threshold: float = Field(default=DEFAULT_THRESHOLD, ge=0.0, le=1.0)
 
 
+# A fixed list, not every PIICategory: categories added later (the Indian ones)
+# are opt-in, so a default PII() keeps checking the same categories.
+DEFAULT_PII_CATEGORIES: tuple[PIICategory, ...] = (
+    PIICategory.PHONE_NUMBER,
+    PIICategory.EMAIL_ADDRESS,
+    PIICategory.CREDIT_CARD,
+    PIICategory.IBAN_CODE,
+    PIICategory.US_SSN,
+)
+
+
 class PII(BaseGuardrailConfig):
     type: Literal["pii"] = "pii"
-    categories: list[PIICategory] = Field(default_factory=lambda: list(PIICategory))
+    categories: list[PIICategory] = Field(
+        default_factory=lambda: list(DEFAULT_PII_CATEGORIES)
+    )
 
 
 class PromptInjection(BaseGuardrailConfig):

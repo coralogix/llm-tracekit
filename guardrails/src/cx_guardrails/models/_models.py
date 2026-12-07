@@ -7,6 +7,10 @@ class PIICategory(str, Enum):
     CREDIT_CARD = "credit_card"
     IBAN_CODE = "iban_code"
     US_SSN = "us_ssn"
+    IN_AADHAAR = "in_aadhaar"
+    IN_PAN = "in_pan"
+    IN_VOTER = "in_voter"
+    IN_PASSPORT = "in_passport"
 
 
 class GuardrailType(str, Enum):
