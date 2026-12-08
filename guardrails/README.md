@@ -61,11 +61,14 @@ asyncio.run(main())
 ```python
 from cx_guardrails import PII, PIICategory
 
-PII()  # All categories, Default threshold 0.7
+PII()  # Default categories, default threshold 0.7
 PII(categories=[PIICategory.EMAIL_ADDRESS, PIICategory.PHONE_NUMBER], threshold=0.8)
+PII(categories=[PIICategory.IN_AADHAAR, PIICategory.IN_PAN])  # Indian categories are opt-in
 ```
 
-**Categories:** `email_address`, `phone_number`, `credit_card`, `iban_code`, `us_ssn`
+**Default categories:** `email_address`, `phone_number`, `credit_card`, `iban_code`, `us_ssn`
+
+**Opt-in categories (India):** `in_aadhaar` (Aadhaar number), `in_pan` (Permanent Account Number), `in_voter` (Voter ID / EPIC number), `in_passport` (Indian passport number). `PII()` does not check them; list them in `categories` to turn them on.
 
 ### Prompt Injection Detection
 

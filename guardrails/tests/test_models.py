@@ -137,7 +137,55 @@ class TestPII:
         pii = PII()
         assert_that(pii.type).is_equal_to("pii")
         assert_that(pii.threshold).is_equal_to(DEFAULT_THRESHOLD)
-        assert_that(pii.categories).is_length(len(PIICategory))
+        assert_that(pii.categories).is_equal_to(
+            [
+                PIICategory.PHONE_NUMBER,
+                PIICategory.EMAIL_ADDRESS,
+                PIICategory.CREDIT_CARD,
+                PIICategory.IBAN_CODE,
+                PIICategory.US_SSN,
+            ]
+        )
+
+    def test_pii_default_excludes_indian_categories(self):
+        pii = PII()
+        assert_that(pii.categories).does_not_contain(
+            PIICategory.IN_AADHAAR,
+            PIICategory.IN_PAN,
+            PIICategory.IN_VOTER,
+            PIICategory.IN_PASSPORT,
+        )
+
+    def test_pii_default_serialization_is_unchanged(self):
+        data = PII().model_dump(mode="json")
+        assert_that(data["categories"]).is_equal_to(
+            ["phone_number", "email_address", "credit_card", "iban_code", "us_ssn"]
+        )
+
+    def test_pii_default_list_is_not_shared(self):
+        first = PII()
+        first.categories.append(PIICategory.IN_PAN)
+        assert_that(PII().categories).does_not_contain(PIICategory.IN_PAN)
+
+    def test_pii_indian_categories_opt_in(self):
+        pii = PII(
+            categories=[
+                PIICategory.IN_AADHAAR,
+                PIICategory.IN_PAN,
+                PIICategory.IN_VOTER,
+                PIICategory.IN_PASSPORT,
+            ]
+        )
+        data = pii.model_dump(mode="json")
+        assert_that(data["categories"]).is_equal_to(
+            ["in_aadhaar", "in_pan", "in_voter", "in_passport"]
+        )
+
+    def test_pii_indian_categories_from_strings(self):
+        pii = PII(categories=["email_address", "in_aadhaar"])
+        assert_that(pii.categories).is_equal_to(
+            [PIICategory.EMAIL_ADDRESS, PIICategory.IN_AADHAAR]
+        )
 
     def test_pii_custom_categories(self):
         pii = PII(categories=[PIICategory.EMAIL_ADDRESS, PIICategory.PHONE_NUMBER])
@@ -509,6 +557,10 @@ class TestPIICategory:
         assert_that(PIICategory.IBAN_CODE.value).is_equal_to("iban_code")
         assert_that(PIICategory.PHONE_NUMBER.value).is_equal_to("phone_number")
         assert_that(PIICategory.US_SSN.value).is_equal_to("us_ssn")
+        assert_that(PIICategory.IN_AADHAAR.value).is_equal_to("in_aadhaar")
+        assert_that(PIICategory.IN_PAN.value).is_equal_to("in_pan")
+        assert_that(PIICategory.IN_VOTER.value).is_equal_to("in_voter")
+        assert_that(PIICategory.IN_PASSPORT.value).is_equal_to("in_passport")
 
 
 class TestGuardrailsResultBase:
