@@ -92,41 +92,39 @@ class OpenAIInstrumentor(BaseInstrumentor):
         instruments = Instruments(self._meter)
 
         wrap_function_wrapper(
-            module="openai.resources.chat.completions",
-            name="Completions.create",
-            wrapper=chat_completions_create(tracer, instruments, is_content_enabled()),
+            "openai.resources.chat.completions",
+            "Completions.create",
+            chat_completions_create(tracer, instruments, is_content_enabled()),
         )
 
         wrap_function_wrapper(
-            module="openai.resources.chat.completions",
-            name="AsyncCompletions.create",
-            wrapper=async_chat_completions_create(
-                tracer, instruments, is_content_enabled()
-            ),
+            "openai.resources.chat.completions",
+            "AsyncCompletions.create",
+            async_chat_completions_create(tracer, instruments, is_content_enabled()),
         )
 
         wrap_function_wrapper(
-            module="openai.resources.embeddings",
-            name="Embeddings.create",
-            wrapper=embeddings_create(tracer, instruments, is_content_enabled()),
+            "openai.resources.embeddings",
+            "Embeddings.create",
+            embeddings_create(tracer, instruments, is_content_enabled()),
         )
 
         wrap_function_wrapper(
-            module="openai.resources.embeddings",
-            name="AsyncEmbeddings.create",
-            wrapper=async_embeddings_create(tracer, instruments, is_content_enabled()),
+            "openai.resources.embeddings",
+            "AsyncEmbeddings.create",
+            async_embeddings_create(tracer, instruments, is_content_enabled()),
         )
 
         wrap_function_wrapper(
-            module="openai.resources.responses.responses",
-            name="Responses.create",
-            wrapper=responses_create(tracer, instruments, is_content_enabled()),
+            "openai.resources.responses.responses",
+            "Responses.create",
+            responses_create(tracer, instruments, is_content_enabled()),
         )
 
         wrap_function_wrapper(
-            module="openai.resources.responses.responses",
-            name="AsyncResponses.create",
-            wrapper=async_responses_create(tracer, instruments, is_content_enabled()),
+            "openai.resources.responses.responses",
+            "AsyncResponses.create",
+            async_responses_create(tracer, instruments, is_content_enabled()),
         )
 
     def _uninstrument(self, **kwargs):
