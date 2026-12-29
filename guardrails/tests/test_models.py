@@ -730,16 +730,37 @@ class TestGuardrailCategory:
 
 class TestGuardrailModel:
     def test_model_values(self):
-        assert_that(GuardrailModel.GPT_5.value).is_equal_to("gpt-5")
         assert_that(GuardrailModel.GPT_5_MINI.value).is_equal_to("gpt-5-mini")
         assert_that(GuardrailModel.CLAUDE_SONNET_5.value).is_equal_to("claude-sonnet-5")
-        assert_that(GuardrailModel.O3.value).is_equal_to("o3-2025-04-16")
 
     def test_model_has_expected_members(self):
         # Excluded because reasoning can't be disabled: gpt-5.4-nano (not deployed)
         # and gemini-3.1-pro (Google forces thinking). gpt-5.4-mini stays: it
         # disables reasoning by omitting reasoning_effort.
-        assert_that(len(GuardrailModel)).is_equal_to(19)
+        assert_that(len(GuardrailModel)).is_equal_to(11)
+
+    @pytest.mark.parametrize(
+        "retired",
+        [
+            "gpt-4o-2024-11-20",
+            "gpt-4.1-2025-04-14",
+            "gpt-5",
+            "gpt-5.1-2025-11-13",
+            "gpt-5.5",
+            "o3-2025-04-16",
+            "gemini-3-flash-preview",
+            "claude-opus-4-6",
+        ],
+    )
+    def test_retired_models_are_rejected(self, retired):
+        with pytest.raises(ValidationError):
+            Custom(
+                name="test",
+                instructions="Check {response}",
+                violates="bad",
+                safe="good",
+                model=retired,
+            )
 
     def test_custom_guardrail_default_model(self):
         custom = Custom(
