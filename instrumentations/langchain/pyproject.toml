@@ -1,6 +1,6 @@
 [project]
 name = "llm-tracekit-langchain"
-version = "1.4.0"
+version = "1.4.1"
 description = "OpenTelemetry instrumentation for LangChain."
 readme = "README.md"
 authors = [

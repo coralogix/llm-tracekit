@@ -57,15 +57,15 @@ class BedrockInstrumentor(BaseInstrumentor):
         instruments = Instruments(self._meter)
 
         wrap_function_wrapper(
-            module="botocore.client",
-            name="ClientCreator.create_client",
-            wrapper=create_client_wrapper(tracer, instruments, is_content_enabled()),
+            "botocore.client",
+            "ClientCreator.create_client",
+            create_client_wrapper(tracer, instruments, is_content_enabled()),
         )
 
         wrap_function_wrapper(
-            module="botocore.session",
-            name="Session.create_client",
-            wrapper=create_client_wrapper(tracer, instruments, is_content_enabled()),
+            "botocore.session",
+            "Session.create_client",
+            create_client_wrapper(tracer, instruments, is_content_enabled()),
         )
 
     def _uninstrument(self, **kwargs):

@@ -66,42 +66,36 @@ class GeminiInstrumentor(BaseInstrumentor):
         capture_content = is_content_enabled()
 
         wrap_function_wrapper(
-            module="google.genai.models",
-            name="Models.generate_content",
-            wrapper=generate_content_wrapper(tracer, instruments, capture_content),
+            "google.genai.models",
+            "Models.generate_content",
+            generate_content_wrapper(tracer, instruments, capture_content),
         )
         wrap_function_wrapper(
-            module="google.genai.models",
-            name="Models.generate_content_stream",
-            wrapper=generate_content_stream_wrapper(
-                tracer, instruments, capture_content
-            ),
+            "google.genai.models",
+            "Models.generate_content_stream",
+            generate_content_stream_wrapper(tracer, instruments, capture_content),
         )
 
         wrap_function_wrapper(
-            module="google.genai.models",
-            name="AsyncModels.generate_content",
-            wrapper=async_generate_content_wrapper(
-                tracer, instruments, capture_content
-            ),
+            "google.genai.models",
+            "AsyncModels.generate_content",
+            async_generate_content_wrapper(tracer, instruments, capture_content),
         )
         wrap_function_wrapper(
-            module="google.genai.models",
-            name="AsyncModels.generate_content_stream",
-            wrapper=async_generate_content_stream_wrapper(
-                tracer, instruments, capture_content
-            ),
+            "google.genai.models",
+            "AsyncModels.generate_content_stream",
+            async_generate_content_stream_wrapper(tracer, instruments, capture_content),
         )
 
         wrap_function_wrapper(
-            module="google.genai.models",
-            name="Models.embed_content",
-            wrapper=embed_content_wrapper(tracer, instruments, capture_content),
+            "google.genai.models",
+            "Models.embed_content",
+            embed_content_wrapper(tracer, instruments, capture_content),
         )
         wrap_function_wrapper(
-            module="google.genai.models",
-            name="AsyncModels.embed_content",
-            wrapper=async_embed_content_wrapper(tracer, instruments, capture_content),
+            "google.genai.models",
+            "AsyncModels.embed_content",
+            async_embed_content_wrapper(tracer, instruments, capture_content),
         )
 
     def _uninstrument(self, **kwargs) -> None:

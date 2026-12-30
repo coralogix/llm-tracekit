@@ -56,9 +56,9 @@ class LangGraphInstrumentor(BaseInstrumentor):
         self._handler = LangGraphCallbackHandler(tracer=self._tracer)
 
         wrap_function_wrapper(
-            module="langchain_core.callbacks",
-            name="BaseCallbackManager.__init__",
-            wrapper=_BaseCallbackManagerInitWrapper(lambda: self._handler),
+            "langchain_core.callbacks",
+            "BaseCallbackManager.__init__",
+            _BaseCallbackManagerInitWrapper(lambda: self._handler),
         )
 
     def _uninstrument(self, **kwargs: Any) -> None:

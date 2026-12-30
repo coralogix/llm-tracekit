@@ -1,6 +1,6 @@
 [project]
 name = "llm-tracekit-microsoft-foundry"
-version = "1.0.0"
+version = "1.0.1"
 description = "OpenTelemetry instrumentation for Microsoft Foundry (azure-ai-projects)."
 readme = "README.md"
 authors = [

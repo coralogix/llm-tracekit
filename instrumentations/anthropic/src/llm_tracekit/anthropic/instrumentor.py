@@ -63,24 +63,24 @@ class AnthropicInstrumentor(BaseInstrumentor):
         capture_content = is_content_enabled()
 
         wrap_function_wrapper(
-            module="anthropic.resources.messages.messages",
-            name="Messages.create",
-            wrapper=messages_create(tracer, instruments, capture_content),
+            "anthropic.resources.messages.messages",
+            "Messages.create",
+            messages_create(tracer, instruments, capture_content),
         )
         wrap_function_wrapper(
-            module="anthropic.resources.messages.messages",
-            name="Messages.stream",
-            wrapper=messages_stream(tracer, instruments, capture_content),
+            "anthropic.resources.messages.messages",
+            "Messages.stream",
+            messages_stream(tracer, instruments, capture_content),
         )
         wrap_function_wrapper(
-            module="anthropic.resources.messages.messages",
-            name="AsyncMessages.create",
-            wrapper=async_messages_create(tracer, instruments, capture_content),
+            "anthropic.resources.messages.messages",
+            "AsyncMessages.create",
+            async_messages_create(tracer, instruments, capture_content),
         )
         wrap_function_wrapper(
-            module="anthropic.resources.messages.messages",
-            name="AsyncMessages.stream",
-            wrapper=async_messages_stream(tracer, instruments, capture_content),
+            "anthropic.resources.messages.messages",
+            "AsyncMessages.stream",
+            async_messages_stream(tracer, instruments, capture_content),
         )
 
     def _uninstrument(self, **kwargs) -> None:

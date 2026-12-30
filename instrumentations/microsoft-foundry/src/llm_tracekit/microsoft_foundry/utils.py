@@ -16,7 +16,6 @@ import json
 from typing import Any, Mapping
 from urllib.parse import urlparse
 
-from httpx import URL
 from openai import NOT_GIVEN
 from opentelemetry.semconv._incubating.attributes import (
     gen_ai_attributes as GenAIAttributes,
@@ -61,19 +60,12 @@ def generate_server_address_and_port_attributes(client_instance) -> dict[str, An
     if not base_url:
         return {}
 
-    host = None
-    port: int | None = -1
-    if isinstance(base_url, URL):
-        host = base_url.host
-        port = base_url.port
-    elif isinstance(base_url, str):
-        url = urlparse(base_url)
-        host = url.hostname
-        port = url.port
+    # The SDK gives an httpx or httpx2 URL, so do not depend on the type.
+    url = urlparse(str(base_url))
 
-    attributes: dict[str, Any] = {ServerAttributes.SERVER_ADDRESS: host}
-    if port and port != 443 and port > 0:
-        attributes[ServerAttributes.SERVER_PORT] = port
+    attributes: dict[str, Any] = {ServerAttributes.SERVER_ADDRESS: url.hostname}
+    if url.port and url.port != 443:
+        attributes[ServerAttributes.SERVER_PORT] = url.port
 
     return attributes
 

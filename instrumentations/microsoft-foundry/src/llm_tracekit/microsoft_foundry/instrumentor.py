@@ -69,16 +69,16 @@ class MicrosoftFoundryInstrumentor(BaseInstrumentor):
         self._capture_content = is_content_enabled()
 
         wrap_function_wrapper(
-            module="azure.ai.projects",
-            name="AIProjectClient.get_openai_client",
-            wrapper=self._wrap_get_openai_client(),
+            "azure.ai.projects",
+            "AIProjectClient.get_openai_client",
+            self._wrap_get_openai_client(),
         )
 
         try:
             wrap_function_wrapper(
-                module="azure.ai.projects.aio",
-                name="AIProjectClient.get_openai_client",
-                wrapper=self._wrap_async_get_openai_client(),
+                "azure.ai.projects.aio",
+                "AIProjectClient.get_openai_client",
+                self._wrap_async_get_openai_client(),
             )
         except (ImportError, AttributeError):
             pass
