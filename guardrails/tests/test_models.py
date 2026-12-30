@@ -291,9 +291,9 @@ class TestCustom:
             instructions="test {response}",
             violates="bad",
             safe="good",
-            model=GuardrailModel.GPT_5_MINI,
+            model=GuardrailModel.GPT_5_2,
         )
-        assert_that(custom.model).is_equal_to(GuardrailModel.GPT_5_MINI)
+        assert_that(custom.model).is_equal_to(GuardrailModel.GPT_5_2)
 
     def test_custom_guardrail_with_model_string(self):
         custom = Custom(
@@ -301,9 +301,9 @@ class TestCustom:
             instructions="test {response}",
             violates="bad",
             safe="good",
-            model="gpt-5-mini",
+            model="gpt-5.2",
         )
-        assert_that(custom.model).is_equal_to(GuardrailModel.GPT_5_MINI)
+        assert_that(custom.model).is_equal_to(GuardrailModel.GPT_5_2)
 
     def test_custom_guardrail_invalid_model_string(self):
         with pytest.raises(ValidationError):
@@ -730,14 +730,14 @@ class TestGuardrailCategory:
 
 class TestGuardrailModel:
     def test_model_values(self):
-        assert_that(GuardrailModel.GPT_5_MINI.value).is_equal_to("gpt-5-mini")
+        assert_that(GuardrailModel.GPT_5_2.value).is_equal_to("gpt-5.2")
         assert_that(GuardrailModel.CLAUDE_SONNET_5.value).is_equal_to("claude-sonnet-5")
 
     def test_model_has_expected_members(self):
         # Excluded because reasoning can't be disabled: gpt-5.4-nano (not deployed)
         # and gemini-3.1-pro (Google forces thinking). gpt-5.4-mini stays: it
         # disables reasoning by omitting reasoning_effort.
-        assert_that(len(GuardrailModel)).is_equal_to(11)
+        assert_that(len(GuardrailModel)).is_equal_to(6)
 
     @pytest.mark.parametrize(
         "retired",
@@ -750,6 +750,11 @@ class TestGuardrailModel:
             "o3-2025-04-16",
             "gemini-3-flash-preview",
             "claude-opus-4-6",
+            "gpt-5-mini",
+            "gpt-5.4",
+            "gemini-3.1-flash-lite-preview",
+            "claude-sonnet-4-5",
+            "claude-haiku-4-5",
         ],
     )
     def test_retired_models_are_rejected(self, retired):
@@ -787,10 +792,10 @@ class TestGuardrailModel:
             instructions="Check {response}",
             violates="bad",
             safe="good",
-            model=GuardrailModel.GPT_5_MINI,
+            model=GuardrailModel.GPT_5_2,
         )
         data = custom.model_dump(mode="json")
-        assert_that(data["model"]).is_equal_to("gpt-5-mini")
+        assert_that(data["model"]).is_equal_to("gpt-5.2")
 
     def test_custom_guardrail_model_omitted_when_unset(self):
         custom = Custom(
