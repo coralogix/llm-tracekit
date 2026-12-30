@@ -1,6 +1,6 @@
 [project]
 name = "cx-guardrails"
-version = "2.0.0"
+version = "2.0.1"
 description = "Python SDK for interacting with the Coralogix Guardrails API."
 readme = "README.md"
 authors = [

@@ -721,7 +721,7 @@ class TestGuardrailsRequestFormat:
                             instructions="Check {prompt}",
                             violates="bad",
                             safe="good",
-                            model="gpt-5-mini",
+                            model="gpt-5.2",
                         )
                     ],
                     prompt="Hello",
@@ -729,7 +729,7 @@ class TestGuardrailsRequestFormat:
 
             request_body = mock_post.call_args.kwargs["json"]
             assert_that(request_body["guardrails"][0]["model"]).is_equal_to(
-                "gpt-5-mini"
+                "gpt-5.2"
             )
 
 
